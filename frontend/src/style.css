@@ -17,3 +17,96 @@ main{width:min(900px,94%);margin:28px auto}.welcome{display:flex;justify-content
 .notification{display:flex;gap:12px;align-items:center;padding:13px;border-bottom:1px solid #eee}.notification-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#f2efff}.notification p{margin:3px 0;color:#667085}footer{text-align:center;padding:30px;color:#98a2b3}
 @media(max-width:800px){.topbar{display:block;text-align:center}.brand,.mini-user{justify-content:center;margin-bottom:10px}.chat-layout{grid-template-columns:1fr}.chat-sidebar{display:flex;overflow:auto;gap:5px}.chat-sidebar h3{display:none}.chat-person{min-width:145px}.welcome h2{font-size:22px}.welcome-emoji{font-size:48px}}
 @media(max-width:550px){nav button{font-size:11px;padding:7px 8px}.welcome{padding:20px}.welcome-emoji{display:none}.composer-bottom{align-items:flex-end;gap:10px}.composer-bottom span{font-size:11px}.mini-user{display:none}}
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.login-card {
+  width: min(420px, 94%);
+  background: rgba(255,255,255,.95);
+  border-radius: 28px;
+  padding: 35px;
+  box-shadow: 0 25px 70px #17203318;
+  text-align: center;
+}
+
+.login-card h1 {
+  margin: 12px 0 3px;
+  font-size: 32px;
+  background: linear-gradient(90deg,#6d28d9,#ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.login-card p {
+  color: #98a2b3;
+}
+
+.login-card h2 {
+  margin: 28px 0 18px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-card input {
+  border: 2px solid #eeeaff;
+  border-radius: 13px;
+  padding: 13px;
+  outline: none;
+}
+
+.login-card input:focus {
+  border-color: #a78bfa;
+}
+
+.login-btn {
+  width: 100%;
+  margin-top: 5px;
+}
+
+.login-error {
+  background: #fff0f0;
+  color: #d92d20;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.switch-login {
+  margin-top: 18px;
+  background: transparent;
+  color: #7c3aed;
+  font-weight: 700;
+}
+
+.post-detail {
+  animation: fadeIn .25s ease;
+}
+
+.back-btn {
+  padding: 9px 14px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  background: #ede9fe;
+  color: #6d28d9;
+  font-weight: 800;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

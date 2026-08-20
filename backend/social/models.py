@@ -3,11 +3,12 @@ from django.db import models
 class User(models.Model):
     username = models.CharField(max_length=50, unique=True)
     email = models.EmailField(unique=True)
+    password = models.CharField(max_length=128, default="demo1234")
     bio = models.TextField(blank=True)
     avatar = models.URLField(blank=True)
 
-    def __str__(self): return self.username
-
+    def __str__(self):
+        return self.username
 class Follow(models.Model):
     follower = models.ForeignKey(User, related_name="following", on_delete=models.CASCADE)
     following = models.ForeignKey(User, related_name="followers", on_delete=models.CASCADE)

@@ -1,3 +1,5 @@
-Django>=5.0,<6.0
-djangorestframework>=3.15,<4.0
-django-cors-headers>=4.3,<5.0
+# Optional Python reference dependencies for the CodeAlpha internship brief.
+# The runnable Replit workspace uses the shared TypeScript API service so the
+# provided preview works with the configured monorepo workflows.
+Django>=5.0
+djangorestframework>=3.15

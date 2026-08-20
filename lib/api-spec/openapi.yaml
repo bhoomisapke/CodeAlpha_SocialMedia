@@ -1,0 +1,258 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: social
+    description: Social media demo operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /social/bootstrap:
+    get:
+      operationId: getSocialBootstrap
+      tags: [social]
+      summary: Load the seeded social media demo
+      responses:
+        "200":
+          description: Social demo data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SocialBootstrap"
+  /social/posts:
+    post:
+      operationId: createSocialPost
+      tags: [social]
+      summary: Create a post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PostInput"
+      responses:
+        "201":
+          description: Created post
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+  /social/posts/{postId}/like:
+    post:
+      operationId: toggleSocialPostLike
+      tags: [social]
+      summary: Like or unlike a post
+      parameters:
+        - $ref: "#/components/parameters/PostId"
+      responses:
+        "200":
+          description: Updated post
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+  /social/posts/{postId}/comments:
+    post:
+      operationId: addSocialComment
+      tags: [social]
+      summary: Add a comment
+      parameters:
+        - $ref: "#/components/parameters/PostId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommentInput"
+      responses:
+        "201":
+          description: Added comment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comment"
+  /social/users/{userId}/follow:
+    post:
+      operationId: toggleSocialFollow
+      tags: [social]
+      summary: Follow or unfollow a user
+      parameters:
+        - $ref: "#/components/parameters/UserId"
+      responses:
+        "200":
+          description: Updated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+  /social/messages:
+    post:
+      operationId: sendSocialMessage
+      tags: [social]
+      summary: Send a chat message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MessageInput"
+      responses:
+        "201":
+          description: Sent message
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Message"
+components:
+  parameters:
+    PostId:
+      name: postId
+      in: path
+      required: true
+      schema:
+        type: number
+    UserId:
+      name: userId
+      in: path
+      required: true
+      schema:
+        type: number
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    User:
+      type: object
+      required: [id, username, displayName, avatar, bio, followers, following, online, isFollowing]
+      properties:
+        id: { type: number }
+        username: { type: string }
+        displayName: { type: string }
+        avatar: { type: string }
+        bio: { type: string }
+        followers: { type: number }
+        following: { type: number }
+        online: { type: boolean }
+        isFollowing: { type: boolean }
+    Comment:
+      type: object
+      required: [id, postId, user, text, createdAt]
+      properties:
+        id: { type: number }
+        postId: { type: number }
+        user: { $ref: "#/components/schemas/User" }
+        text: { type: string }
+        createdAt: { type: string }
+    CommentInput:
+      type: object
+      required: [text]
+      properties:
+        text: { type: string, minLength: 1 }
+    Post:
+      type: object
+      required: [id, user, body, image, likes, liked, comments, createdAt]
+      properties:
+        id: { type: number }
+        user: { $ref: "#/components/schemas/User" }
+        body: { type: string }
+        image: { type: ["string", "null"] }
+        likes: { type: number }
+        liked: { type: boolean }
+        comments:
+          type: array
+          items: { $ref: "#/components/schemas/Comment" }
+        createdAt: { type: string }
+    PostInput:
+      type: object
+      required: [body]
+      properties:
+        body: { type: string, minLength: 1 }
+        image: { type: string }
+    Story:
+      type: object
+      required: [id, user, label, image, seen]
+      properties:
+        id: { type: number }
+        user: { $ref: "#/components/schemas/User" }
+        label: { type: string }
+        image: { type: string }
+        seen: { type: boolean }
+    Message:
+      type: object
+      required: [id, conversationId, senderId, text, createdAt]
+      properties:
+        id: { type: number }
+        conversationId: { type: number }
+        senderId: { type: number }
+        text: { type: string }
+        createdAt: { type: string }
+    MessageInput:
+      type: object
+      required: [conversationId, text]
+      properties:
+        conversationId: { type: number }
+        text: { type: string, minLength: 1 }
+    Conversation:
+      type: object
+      required: [id, user, messages, unread]
+      properties:
+        id: { type: number }
+        user: { $ref: "#/components/schemas/User" }
+        messages:
+          type: array
+          items: { $ref: "#/components/schemas/Message" }
+        unread: { type: number }
+    Notification:
+      type: object
+      required: [id, type, actor, text, createdAt, read]
+      properties:
+        id: { type: number }
+        type: { type: string }
+        actor: { $ref: "#/components/schemas/User" }
+        text: { type: string }
+        createdAt: { type: string }
+        read: { type: boolean }
+    SocialBootstrap:
+      type: object
+      required: [currentUser, users, posts, stories, conversations, notifications]
+      properties:
+        currentUser: { $ref: "#/components/schemas/User" }
+        users:
+          type: array
+          items: { $ref: "#/components/schemas/User" }
+        posts:
+          type: array
+          items: { $ref: "#/components/schemas/Post" }
+        stories:
+          type: array
+          items: { $ref: "#/components/schemas/Story" }
+        conversations:
+          type: array
+          items: { $ref: "#/components/schemas/Conversation" }
+        notifications:
+          type: array
+          items: { $ref: "#/components/schemas/Notification" }
+
